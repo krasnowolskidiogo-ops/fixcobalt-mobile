@@ -1,0 +1,29 @@
+[package]
+name = "fixcobalt-core"
+version = "1.0.0"
+edition = "2021"
+description = "Núcleo Rust do FixCobalt Mobile: detecção de plataforma, links FixEmbed e resolvedores de mídia."
+license = "MIT"
+
+[lib]
+name = "fixcobalt_core"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "fixcobalt-cli"
+path = "src/bin/cli.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2.12", default-features = false, features = ["tls", "json"] }
+url = "2"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
